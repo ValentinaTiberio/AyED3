@@ -1,5 +1,16 @@
-#include "../include/Sistema.h"
+#include "../include/sistema.h"
 #include <iostream>
+#include <fstream>
+
+Sistema::Sistema() {
+    cargarPacientes();
+    cargarFichas();
+}
+
+Sistema::~Sistema() {
+    guardarPacientes();
+    guardarFichas();
+}
 
 void Sistema::registrarPaciente() {
     string nombre, dni, empresa;
@@ -12,7 +23,7 @@ void Sistema::registrarPaciente() {
 
     Paciente p(nombre, dni, empresa);
     pacientes.push_back(p);
-    cout << "Paciente registrado con éxito.\n";
+    cout << "Paciente registrado con exito.\n";
 }
 
 void Sistema::atenderPaciente() {
@@ -33,15 +44,14 @@ void Sistema::cargarFicha() {
     }
 
     cout << "\nSeleccione paciente para cargar ficha:\n";
-    for (size_t i = 0; i < pacientes.size(); ++i) {
+    for (size_t i = 0; i < pacientes.size(); ++i)
         cout << i + 1 << ") " << pacientes[i].getNombre() << endl;
-    }
 
     int opcion;
-    cout << "Opción: ";
+    cout << "Opcion: ";
     cin >> opcion;
     if (opcion < 1 || opcion > (int)pacientes.size()) {
-        cout << "Opción inválida.\n";
+        cout << "Opcion invalida.\n";
         return;
     }
 
@@ -55,7 +65,7 @@ void Sistema::cargarFicha() {
 
     Ficha f(fecha, preguntas, controles, pacientes[opcion - 1]);
     fichas.push_back(f);
-    cout << "Ficha cargada con éxito.\n";
+    cout << "Ficha cargada con exito.\n";
 }
 
 void Sistema::mostrarFicha() {
@@ -78,4 +88,44 @@ void Sistema::mostrarPacientes() {
     cout << "\n--- Listado de Pacientes ---\n";
     for (auto &p : pacientes)
         p.mostrar();
+}
+
+// Persistencia
+
+void Sistema::guardarPacientes() const {
+    ofstream file("pacientes.txt");
+    for (auto &p : pacientes)
+        file << p.getNombre() << ";" << p.getDni() << ";" << p.getEmpresa() << "\n";
+}
+
+void Sistema::guardarFichas() const {
+    ofstream file("fichas.txt");
+    for (auto &f : fichas)
+        file << f.getNombrePaciente() << ";" << f.getFecha() << ";" << f.getPreguntas() << ";" << f.getControles() << "\n";
+}
+
+void Sistema::cargarPacientes() {
+    ifstream file("pacientes.txt");
+    if (!file) return;
+
+    string nombre, dni, empresa;
+    while (getline(file, nombre, ';') && getline(file, dni, ';') && getline(file, empresa))
+        pacientes.emplace_back(nombre, dni, empresa);
+}
+
+void Sistema::cargarFichas() {
+    ifstream file("fichas.txt");
+    if (!file) return;
+
+    string nombre, fecha, preguntas, controles;
+    while (getline(file, nombre, ';') && getline(file, fecha, ';') &&
+           getline(file, preguntas, ';') && getline(file, controles)) {
+        // Buscamos el paciente por nombre
+        for (auto &p : pacientes) {
+            if (p.getNombre() == nombre) {
+                fichas.emplace_back(fecha, preguntas, controles, p);
+                break;
+            }
+        }
+    }
 }

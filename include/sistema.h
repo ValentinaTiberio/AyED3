@@ -2,6 +2,7 @@
 #define SISTEMA_H
 
 #include <vector>
+#include <string>
 #include "paciente.h"
 #include "ficha.h"
 using namespace std;
@@ -11,7 +12,15 @@ private:
     vector<Paciente> pacientes;
     vector<Ficha> fichas;
 
+    void guardarPacientes() const;
+    void guardarFichas() const;
+    void cargarPacientes();
+    void cargarFichas();
+
 public:
+    Sistema(); 
+    ~Sistema();  
+
     void registrarPaciente();
     void atenderPaciente();
     void cargarFicha();
