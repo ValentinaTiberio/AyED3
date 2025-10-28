@@ -8,7 +8,7 @@ string Paciente::getDni() const { return dni; }
 string Paciente::getEmpresa() const { return empresa; }
 
 void Paciente::mostrar() const {
-    cout << "Nombre: " << nombre
-         << " | DNI: " << dni
-         << " | Empresa: " << empresa << endl;
+    cout << "Paciente: " << nombre << endl;
+    cout << "DNI: " << dni << endl;
+    cout << "Empresa/Empleador: " << empresa << endl;
 }

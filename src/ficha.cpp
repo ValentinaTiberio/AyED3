@@ -1,12 +1,12 @@
 #include "../include/ficha.h"
 
-Ficha::Ficha(string fecha, string preguntas, string controles, Paciente paciente)
-    : fecha(fecha), preguntas(preguntas), controles(controles), paciente(paciente) {}
+Ficha::Ficha(string fecha, string consulta, string diagnostico, Paciente paciente)
+    : fecha(fecha), consulta(consulta), diagnostico(diagnostico), paciente(paciente) {}
 
 void Ficha::mostrar() const {
     cout << "\n--- Ficha de Atencion ---" << endl;
     paciente.mostrar();
     cout << "Fecha: " << fecha << endl;
-    cout << "Preguntas: " << preguntas << endl;
-    cout << "Controles: " << controles << endl;
+    cout << "Motivo consulta: " << consulta << endl;
+    cout << "Diagnostico: " << diagnostico << endl;
 }

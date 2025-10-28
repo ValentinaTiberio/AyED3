@@ -9,17 +9,17 @@ using namespace std;
 class Ficha {
 private:
     string fecha;
-    string preguntas;
-    string controles;
+    string consulta;
+    string diagnostico;
     Paciente paciente;
 
 public:
     Ficha() = default;
-    Ficha(string fecha, string preguntas, string controles, Paciente paciente);
+    Ficha(string fecha, string consulta, string diagnostico, Paciente paciente);
 
     string getFecha() const { return fecha; }
-    string getPreguntas() const { return preguntas; }
-    string getControles() const { return controles; }
+    string getConsulta() const { return consulta; }
+    string getDiagnostico() const { return diagnostico; }
     string getNombrePaciente() const { return paciente.getNombre(); }
 
     void mostrar() const;

@@ -14,11 +14,11 @@ Sistema::~Sistema() {
 
 void Sistema::registrarPaciente() {
     string nombre, dni, empresa;
-    cout << "\nIngrese nombre del paciente: ";
+    cout << "\nNombre del paciente: ";
     getline(cin >> ws, nombre);
-    cout << "Ingrese DNI: ";
+    cout << "DNI: ";
     getline(cin, dni);
-    cout << "Ingrese empresa: ";
+    cout << "Empresa/Empleador: ";
     getline(cin, empresa);
 
     Paciente p(nombre, dni, empresa);
@@ -55,15 +55,15 @@ void Sistema::cargarFicha() {
         return;
     }
 
-    string fecha, preguntas, controles;
+    string fecha, consulta, diagnostico;
     cout << "Fecha (dd/mm/aaaa): ";
     getline(cin >> ws, fecha);
-    cout << "Preguntas realizadas: ";
-    getline(cin, preguntas);
-    cout << "Controles efectuados: ";
-    getline(cin, controles);
+    cout << "Motivo de consulta: ";
+    getline(cin, consulta);
+    cout << "Diagnostico (breve): ";
+    getline(cin, diagnostico);
 
-    Ficha f(fecha, preguntas, controles, pacientes[opcion - 1]);
+    Ficha f(fecha, consulta, diagnostico, pacientes[opcion - 1]);
     fichas.push_back(f);
     cout << "Ficha cargada con exito.\n";
 }
@@ -101,7 +101,7 @@ void Sistema::guardarPacientes() const {
 void Sistema::guardarFichas() const {
     ofstream file("fichas.txt");
     for (auto &f : fichas)
-        file << f.getNombrePaciente() << ";" << f.getFecha() << ";" << f.getPreguntas() << ";" << f.getControles() << "\n";
+        file << f.getNombrePaciente() << ";" << f.getFecha() << ";" << f.getConsulta() << ";" << f.getDiagnostico() << "\n";
 }
 
 void Sistema::cargarPacientes() {
@@ -117,13 +117,13 @@ void Sistema::cargarFichas() {
     ifstream file("fichas.txt");
     if (!file) return;
 
-    string nombre, fecha, preguntas, controles;
+    string nombre, fecha, consulta, diagnostico;
     while (getline(file, nombre, ';') && getline(file, fecha, ';') &&
-           getline(file, preguntas, ';') && getline(file, controles)) {
+           getline(file, consulta, ';') && getline(file, diagnostico)) {
         // Buscamos el paciente por nombre
         for (auto &p : pacientes) {
             if (p.getNombre() == nombre) {
-                fichas.emplace_back(fecha, preguntas, controles, p);
+                fichas.emplace_back(fecha, consulta, diagnostico, p);
                 break;
             }
         }
